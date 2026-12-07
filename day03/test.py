@@ -1,5 +1,5 @@
 import textwrap
-from solution import part1
+from solution import part1, part2
 
 PART1_INPUT_ANS = {
     """
@@ -74,10 +74,81 @@ PART1_INPUT_ANS = {
     #####
     """: 30}
 
+PART2_INPUT_ANS = {
+    """
+    #...#
+    .....
+    .....
+    .....
+    #...#
+    """: 1, 
+    """
+    .#...
+    ....#
+    .....
+    #....
+    ...#.
+    """: 1,
+    """
+    ..#..
+    .....
+    #...#
+    .....
+    ..#..
+    """: 1,
+    """
+    ....#..
+    .......
+    #......
+    .......
+    ......#
+    .......
+    ..#....
+    """: 1,
+    """
+    #..#..#
+    .......
+    .......
+    #..#..#
+    .......
+    .......
+    #..#..#
+    """: 6,
+    """
+    ..#....
+    ....#..
+    .#....#
+    ...#...
+    #....#.
+    ..#....
+    ....#..
+    """: 6,
+    """
+    #.###
+    .##.#
+    ##.##
+    .#.#.
+    .##.#
+    """: 5,
+    """
+    #######
+    #######
+    #######
+    #######
+    #######
+    #######
+    #######
+    """: 196
+}
+
 def run_test():
     for input, ans in PART1_INPUT_ANS.items():
         my_ans = part1(textwrap.dedent(input).strip())
         assert my_ans == ans, f"part1 failed. expected {ans}, got {my_ans} for {input}"
+
+    for input, ans in PART2_INPUT_ANS.items():
+        my_ans = part2(textwrap.dedent(input).strip())
+        assert my_ans == ans, f"part2 failed. expected {ans}, got {my_ans} for {input}"
 
     print("tests passed")
 
